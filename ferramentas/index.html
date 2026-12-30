@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#142d24">
+  <meta name="description" content="Planeje metas brutas ou líquidas e compare duas corridas pelos custos, tempo e distância.">
+  <link rel="canonical" href="https://buniorcomj.github.io/calculadora-entregadores/ferramentas/">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/calculadora.css">
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/ferramentas-ui.mjs" type="module"></script>
+  <title>Metas e comparação de corridas | Lucro na Rota</title>
+  <link rel="icon" href="../assets/imagens/icone.png" type="image/png">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>LUCRO NA ROTA</strong><small>Mais lucro, menos B.O.</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="../">Início</a></li>
+          <li><a href="../calculadora/">Calculadora</a></li>
+          <li><a href="../noticias/">Notícias e Dicas</a></li>
+          <li><a href="../sobre/">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1" class="calc">
+    <header class="calc-intro"><div class="calc-wrap"><h1>Metas e corridas</h1><p>Planeje sua jornada e compare ofertas. As contas são estimativas e ficam só nesta página.</p></div></header>
+    <div class="calc-wrap calc-layout">
+      <section class="calc-card" id="planejador" aria-labelledby="metaTitulo">
+        <h2 id="metaTitulo">Planejador de metas</h2>
+        <p class="calc-help">Meta de faturamento não é meta de lucro. Escolha qual você deseja acompanhar.</p>
+        <div class="calc-grid"><div class="calc-field"><label for="metaTipo">Tipo de meta</label><select id="metaTipo"><option value="liquida">Resultado líquido estimado</option><option value="bruta">Faturamento</option></select></div><div class="calc-field"><label for="metaValor">Meta (R$)</label><input id="metaValor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 200"></div><div class="calc-field"><label for="metaReceita">Faturamento realizado (R$)</label><input id="metaReceita" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 150"><small class="calc-help">Inclua somente bônus já conquistados, uma só vez.</small></div><div class="calc-field"><label for="metaCusto">Custos considerados até agora (R$)</label><input id="metaCusto" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 30"><small class="calc-help">Use o custo total estimado na calculadora de entregas.</small></div><div class="calc-field"><label for="metaMedio">Ganho líquido médio por serviço (opcional, R$)</label><input id="metaMedio" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 6"><small class="calc-help">Para estimar quantas entregas faltam na meta líquida. Use o ganho incremental após custos variáveis.</small></div></div>
+        <p><a href="../calculadora/">Calcular os custos da jornada</a></p>
+        <button id="calcularMeta" class="calc-button" type="button">Calcular meta</button>
+        <p id="metaErro" class="calc-error" role="alert" hidden></p><div id="metaResultado" aria-live="polite"></div>
+        <p class="calc-help">A estimativa de serviços restantes supõe o ganho médio informado e não garante demanda, tempo ou novos bônus.</p>
+      </section>
+      <section class="calc-card" id="corridas" aria-labelledby="corridasTitulo">
+        <h2 id="corridasTitulo">Comparador de corridas</h2><p class="calc-help">Compare o ganho incremental de duas ofertas, sem ratear novamente as despesas que você já tem mesmo se não aceitar a corrida.</p>
+        <div class="calc-field"><label for="corridaCustoKm">Custo variável do veículo (R$/km)</label><input id="corridaCustoKm" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 0,25"><small class="calc-help">Use combustível ou energia e desgaste variável da calculadora de entregas.</small></div>
+        <h3>Corrida A</h3><div class="calc-grid"><div class="calc-field"><label for="aValor">Valor recebido (R$)</label><input id="aValor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 12"></div><div class="calc-field"><label for="aKm">Km totais estimados</label><input id="aKm" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 4,5"><small class="calc-help">Inclua ida à coleta, entrega e deslocamento adicional.</small></div><div class="calc-field"><label for="aMinutos">Minutos totais estimados</label><input id="aMinutos" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 25"><small class="calc-help">Inclua espera, coleta e entrega.</small></div><div class="calc-field"><label for="aExtras">Outros custos exclusivos (opcional, R$)</label><input id="aExtras" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 0"></div></div>
+        <h3>Corrida B</h3><div class="calc-grid"><div class="calc-field"><label for="bValor">Valor recebido (R$)</label><input id="bValor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 12"></div><div class="calc-field"><label for="bKm">Km totais estimados</label><input id="bKm" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 4,5"><small class="calc-help">Inclua ida à coleta, entrega e deslocamento adicional.</small></div><div class="calc-field"><label for="bMinutos">Minutos totais estimados</label><input id="bMinutos" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 25"><small class="calc-help">Inclua espera, coleta e entrega.</small></div><div class="calc-field"><label for="bExtras">Outros custos exclusivos (opcional, R$)</label><input id="bExtras" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 0"></div></div>
+        <button id="calcularCorridas" class="calc-button" type="button">Comparar corridas</button>
+        <p id="corridasErro" class="calc-error" role="alert" hidden></p><div id="corridasResultado" aria-live="polite"></div>
+        <p class="calc-help">A melhor oferta por hora pode não ter o maior valor total. Considere o tempo real, retorno e segurança; o resultado incremental não substitui o fechamento do dia.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span><strong>LUCRO NA ROTA</strong><small>Mais lucro, menos B.O.</small></span>
+        </a>
+        <nav class="footer-nav" aria-label="Links do rodapé">
+          <ul>
+            <li><a href="../sobre/">Sobre o Lucro na Rota</a></li>
+            <li><a href="../criterios-editoriais/">Critérios editoriais</a></li>
+            <li><a href="../privacidade/">Política de privacidade</a></li>
+            <li><a href="../calculadora/">Calculadora gratuita</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-legal">© 2026 Lucro na Rota.</p>
+    </div>
+  </footer>
+</body>
+</html>

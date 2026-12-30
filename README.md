@@ -28,10 +28,12 @@ Rode os comandos na pasta do projeto. A verificação de navegação usa Python 
 
 ```sh
 python3 tests/navegacao.py
-node tests/calculadora.mjs
+node --test tests/*.mjs
 ```
 
 O [relatório de revisão](docs/revisao/relatorio.md) registra os testes executados e as pendências. O [modelo de reportagem](docs/modelo-de-reportagem.md) mostra como adicionar matérias ao arquivo e ao sitemap.
+
+A revisão inclui também `/ferramentas/` (metas e comparação de corridas). Para um teste de navegador opcional, com Python Playwright e Chromium instalados, sirva o portal estático e execute `LUCRO_TEST_URL=http://127.0.0.1:8000/ python tests/browser.py`. O teste visita as ferramentas em 320, 390, 768 e 1440 px. `Aplicativo x CLT` permanece em desenvolvimento até a etapa de lançamento aprovada.
 
 ## Antes de publicar
 

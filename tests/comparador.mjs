@@ -86,3 +86,21 @@ test('Transição da EC 141 por data de referência', () => {
   assert.deepEqual(regraJornada('2026-12-16').slice(1), [42, 2]);
   assert.deepEqual(regraJornada('2027-12-16').slice(1), [40, 2]);
 });
+
+test('Custos fixos já rateados continuam nas férias e entram uma única vez na meta', () => {
+  const anterior = aplicativo(appDados, tempoClt, 40);
+  const a = aplicativo({ ...appDados, custoFixoDia: 20 }, tempoClt, 40);
+  assert.equal(a.custoFixoAno, 4800);
+  assert.equal(a.custoVeiculoAno, 11100);
+  assert.equal(a.operacionalDia, 150);
+  assert.equal(a.rendaComparavel, anterior.rendaComparavel - 600);
+  const c = empregado(cltDados, tempoClt);
+  assert.equal(equivalencia(a, c).faturamentoCaixa, equivalencia(anterior, c).faturamentoCaixa + 600);
+  assert.throws(() => aplicativo({ ...appDados, custoFixoDia: 51 }, tempoClt, 40));
+});
+test('CLT rejeita dias incompatíveis com a escala e DSR impossível', () => {
+  assert.throws(() => empregado({ ...cltDados, diasSemana: 3.5 }, tempoClt));
+  assert.ok(empregado({ ...cltDados, diasSemana: 3.5, diasMes: 15 }, tempoClt).horas > 0);
+  assert.throws(() => empregado({ ...cltDados, diasRepouso: 10, diasUteis: 25 }, tempoClt));
+  assert.doesNotThrow(() => empregado({ ...cltDados, calcularDsr: false, diasUteis: 0 }, tempoClt));
+});

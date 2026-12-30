@@ -43,23 +43,32 @@ export function aplicativo(d, tempo, referenciaSemanal) {
   if (diasAno <= 0 || diasAno > 366 || d.diasMes > Math.ceil(d.diasSemana * 31 / 7)) {
     throw new Error('Confira os dias de aplicativo por semana e por mês e os dias de folga e férias no ano.');
   }
+  // A parcela fixa já incluída no custo diário continua sendo paga nos dias sem rodar.
+  const custoFixoDia = d.custoFixoDia ?? 0;
+  if (!Number.isFinite(custoFixoDia) || custoFixoDia < 0 || custoFixoDia > d.custo) {
+    throw new Error('A parte fixa do custo do veículo deve estar entre zero e o custo diário total.');
+  }
+  const custoFixoAno = custoFixoDia * d.diasMes * 12;
+  const custoVariavelAno = (d.custo - custoFixoDia) * diasAno;
+  const custoVeiculoAno = custoFixoAno + custoVariavelAno;
   const operacionalDia = d.receita - d.custo;
   const despesas = 12 * (d.previdencia + d.seguro + d.tributos);
-  const operacionalAno = operacionalDia * diasAno + d.bonus;
+  const operacionalAno = d.receita * diasAno + d.bonus - custoVeiculoAno;
   const rendaComparavel = operacionalAno - despesas;
   const reservaAno = 12 * d.reserva;
   const disponivel = rendaComparavel - reservaAno;
   const horas = tempo.dedicado * diasAno;
   return { ...tempo, diasAno, operacionalDia, operacionalAno, rendaComparavel, reservaAno, disponivel, despesas, horas,
-    faturamentoAno: d.receita * diasAno + d.bonus, custoDia: d.custo, bonus: d.bonus,
+    faturamentoAno: d.receita * diasAno + d.bonus, custoDia: d.custo, custoVeiculoAno, custoFixoAno, bonus: d.bonus,
     dia: disponivel / diasAno, semanaAtiva: disponivel / diasAno * d.diasSemana,
     excedente: Math.max(0, tempo.dedicado * d.diasSemana - referenciaSemanal) };
 }
 
 export function empregado(d, tempo) {
   const diasAno = d.diasMes * 12 - d.ferias - d.ausencias;
-  if (diasAno <= 0 || diasAno > 366 || d.compensadas > d.extras || d.divisor <= 0 || d.diasUteis <= 0) {
-    throw new Error('Confira os dias, o divisor da folha e as horas extras compensadas da CLT.');
+  if (diasAno <= 0 || diasAno > 366 || d.compensadas > d.extras || d.divisor <= 0 || (d.calcularDsr && (d.diasUteis <= 0 || d.diasUteis + d.diasRepouso > 31)) ||
+      (d.diasSemana !== undefined && d.diasMes > Math.ceil(d.diasSemana * 31 / 7))) {
+    throw new Error('Confira os dias da escala e do DSR, o divisor da folha e as horas extras compensadas da CLT.');
   }
   const extra = (d.extras - d.compensadas) * (d.salario / d.divisor) * (1 + d.adicionalExtra / 100);
   const descanso = d.calcularDsr ? extra * d.diasRepouso / d.diasUteis : d.dsr;
@@ -83,7 +92,7 @@ export function equivalencia(app, clt) {
   const pacote = caixa + clt.beneficiosAno;
   const caixaMesmoTempo = caixa / clt.horas * app.horas;
   const mesmoTempo = pacote / clt.horas * app.horas;
-  const faturamento = meta => Math.max(0, meta + app.despesas + app.custoDia * app.diasAno - app.bonus);
+  const faturamento = meta => Math.max(0, meta + app.despesas + app.custoVeiculoAno - app.bonus);
   return { caixaMesmoTempo, mesmoTempo, faturamentoCaixa: faturamento(caixa),
     faturamentoPacote: faturamento(pacote), faturamentoMesmoTempo: faturamento(mesmoTempo) };
 }

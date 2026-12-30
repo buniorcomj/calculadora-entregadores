@@ -57,20 +57,20 @@ function calcular(moverFoco = false) {
     const [, teto, repousos] = regraJornada(data);
     const contrato = numero('contrato');
     const a = aplicativo({
-      ...valores('receita custo bonus previdencia seguro tributos reserva'),
+      ...valores('receita custo custoFixoDia bonus previdencia seguro tributos reserva'),
       diasSemana: numero('appSemana'), diasMes: numero('appMes'),
       ferias: numero('appFerias'), ausencias: numero('appAusencias'),
     }, turno('app', numero('espera')), contrato);
     const c = empregado({
       ...valores('salario extras compensadas adicionalExtra diasRepouso diasUteis dsr adicionais dependentes deducoes base13 baseFerias deducao13 deducaoFerias descontos descontosFerias vr va vt outros mesesBeneficios'),
-      diasMes: numero('cltMes'), ferias: numero('cltFerias'), ausencias: numero('cltAusencias'),
+      diasSemana: numero('cltSemana'), diasMes: numero('cltMes'), ferias: numero('cltFerias'), ausencias: numero('cltAusencias'),
       divisor: numero('divisor') ?? contrato * 5, calcularDsr: el('calcularDsr').checked,
     }, turno('clt'));
     const e = equivalencia(a, c);
     const folgas = 7 - numero('cltSemana');
     const nota = document.createElement('p');
     nota.className = 'calc-help';
-    nota.textContent = 'Regras consultadas em 23/11/2026. Na data escolhida, a regra geral indica até ' + teto
+    nota.textContent = 'Regras de 2026; taxas revisadas em 30/12/2026. Na data escolhida, a regra geral indica até ' + teto
       + ' h semanais normais e ' + repousos + ' dia(s) de repouso remunerado. '
       + (contrato > teto || folgas < repousos ? 'Confira a escala e o instrumento coletivo informado. ' : '')
       + 'A EC 141 e as decisões do STF admitem situações específicas. A simulação mantém a jornada e a folha que você informou.';
@@ -93,6 +93,8 @@ function calcular(moverFoco = false) {
         ['Dias trabalhados por ano', decimal.format(a.diasAno)],
         ['Faturamento anual com bônus', dinheiro(a.faturamentoAno)],
         ['Resultado operacional por dia típico', dinheiro(a.operacionalDia)],
+        ['Custo do veículo no ano (incluindo dias de folga)', dinheiro(a.custoVeiculoAno)],
+        ['Parcela fixa do veículo no ano', dinheiro(a.custoFixoAno)],
         ['Resultado operacional por ano', dinheiro(a.operacionalAno)],
         ['INSS ou DAS, seguros e demais tributos no ano', dinheiro(a.despesas)],
         ['Renda anual antes da reserva', dinheiro(a.rendaComparavel)],
@@ -146,6 +148,13 @@ function calcular(moverFoco = false) {
   }
   if (moverFoco && erro.hidden) destino.focus();
 }
+
+// Usa a data atual dentro da competência validada; não inventa tabelas de anos futuros.
+const agora = new Date();
+const hoje = [agora.getFullYear(), String(agora.getMonth() + 1).padStart(2, '0'), String(agora.getDate()).padStart(2, '0')].join('-');
+const dataCampo = el('data');
+dataCampo.value = hoje > dataCampo.max ? dataCampo.max : hoje < dataCampo.min ? dataCampo.min : hoje;
+if (hoje > dataCampo.max) el('data-ajuda').textContent = 'Tabelas disponíveis somente para 2026. O cenário usa as regras de 2026; a competência atual aguarda revisão oficial.';
 
 el('comparar').addEventListener('click', () => calcular(true));
 for (const campo of document.querySelectorAll('main input')) campo.addEventListener('input', () => calcular());

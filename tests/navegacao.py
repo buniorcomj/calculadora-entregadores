@@ -17,6 +17,7 @@ PAGINAS = {
     "noticias/tutorial-calculadora-financeira.html": "noticias/tutorial-calculadora-financeira.html",
     "noticias/tutorial-aplicativo-x-clt.html": "noticias/tutorial-aplicativo-x-clt.html",
     "calculadora/index.html": "calculadora/",
+    "ferramentas/index.html": "ferramentas/",
     "noticias/index.html": "noticias/",
     "noticias/apresentacao.html": "noticias/apresentacao.html",
     "sobre/index.html": "sobre/",

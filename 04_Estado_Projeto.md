@@ -1,5 +1,14 @@
 # Estado do projeto
 
+## Revisão de calculadoras — 30/12/2026
+
+- O endereço público em GitHub Pages serviu HTTP 200 com a calculadora antiga de `main` (commit `ae399a9`). As rotas novas, por exemplo `/calculadora/`, ainda retornaram 404; a prévia privada não é o portal público.
+- Base de desenvolvimento `1380e4f`: 82 testes existentes aprovados. Corrigido o comparador Aplicativo x CLT para projetar custos fixos anuais mesmo durante férias, sem somá-los novamente ao custo diário. Validada a coerência de escala/DSR e a data inicial limitada ao ano-calendário 2026. Tabelas INSS/IRRF 2026 conferidas nos portais oficiais em 30/12; aguardar parâmetros oficiais de 2027.
+- Implementados planejador de metas brutas/líquidas e comparador de duas corridas, sem cadastro, serviços pagos ou coleta de dados. A estimativa de entregas restantes só usa ganho líquido incremental informado; a comparação considera km completos, espera e custo variável.
+- 88 testes Node e navegação de 11 páginas/242 referências passaram após as alterações. O teste adicional de navegador está disponível em `tests/browser.py`; não foi possível executar no ambiente atual porque o binário Chromium não estava disponível e o download oficial retornou HTTP 403. Não declarar teste móvel concluído até executar.
+- Lançamento gradual: preservar Aplicativo x CLT em desenvolvimento; excluir sua rota e tutorial do artefato público inicial, conforme ata de 25/11. Não alterar `main` antes de confirmar o pacote de lançamento e validar o navegador. Nada contratado.
+
+
 ## Revisão técnica — 25/11/2026
 
 - Moderação confirma ações aplicadas, sinaliza ações que ficaram inválidas e preserva identificadores de comentários excluídos contra reuso. O teste integrado com Cloudflare continua pendente de autorização e configuração de Workers, D1, Turnstile, Access e hostname HTTPS.
