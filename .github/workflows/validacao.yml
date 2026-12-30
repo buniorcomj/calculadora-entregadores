@@ -1,0 +1,33 @@
+name: Validacao das calculadoras
+on:
+  push:
+    branches: ["dot/revisao-calculadoras-2026-12-30"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node --test tests/*.mjs
+      - run: python3 tests/navegacao.py
+      - name: Instalar navegador para testes
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Testar portal no Chromium
+        run: |
+          root="$(mktemp -d)"
+          ln -s "$PWD" "$root/calculadora-entregadores"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$root" >/tmp/lucro-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for tentativa in 1 2 3 4 5; do
+            if curl --fail --silent http://127.0.0.1:8765/calculadora-entregadores/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/browser.py

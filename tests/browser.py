@@ -49,7 +49,7 @@ with sync_playwright() as p:
         page.goto(BASE+"aplicativo-x-clt/")
         assert page.locator("#erro-comparador").is_hidden()
         resultado(page,"#resultados","Líquido anual projetado")
-        page.locator("details").first.click()
+        page.locator("details summary").first.click()
         fill(page,{"custoFixoDia":"20"})
         resultado(page,"#resultados","5.280,00")
         page.locator("#custoFixoDia").fill("61")
