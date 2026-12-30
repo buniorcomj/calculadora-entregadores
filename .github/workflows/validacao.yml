@@ -31,3 +31,7 @@ jobs:
             sleep 1
           done
           python3 tests/browser.py
+          public="$root/publico"
+          python3 scripts/gerar_publicacao.py --saida "$public"
+          python3 tests/navegacao.py --raiz "$public" --publico
+          LUCRO_PUBLICO=1 LUCRO_TEST_URL=http://127.0.0.1:8765/publico/ python3 tests/browser.py

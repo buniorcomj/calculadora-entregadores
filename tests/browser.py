@@ -4,6 +4,9 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("LUCRO_TEST_URL", "http://127.0.0.1:8765/calculadora-entregadores/")
 rotas = ["", "calculadora/", "ferramentas/", "aplicativo-x-clt/", "noticias/", "sobre/", "privacidade/", "criterios-editoriais/"]
+PUBLICO = os.environ.get("LUCRO_PUBLICO") == "1"
+if PUBLICO:
+    rotas.remove("aplicativo-x-clt/")
 errors = []
 def fill(page, campos):
     for campo, valor in campos.items():
@@ -46,15 +49,16 @@ with sync_playwright() as p:
         resultado(page,"#corridasResultado","Corrida B")
         fill(page,{"bMinutos":"0"})
         assert page.locator("#corridasErro").is_visible()
-        page.goto(BASE+"aplicativo-x-clt/")
-        assert page.locator("#erro-comparador").is_hidden()
-        resultado(page,"#resultados","Líquido anual projetado")
-        page.locator("details summary").first.click()
-        fill(page,{"custoFixoDia":"20"})
-        resultado(page,"#resultados","5.280,00")
-        page.locator("#custoFixoDia").fill("61")
-        assert page.locator("#erro-comparador").is_visible()
+        if not PUBLICO:
+            page.goto(BASE+"aplicativo-x-clt/")
+            assert page.locator("#erro-comparador").is_hidden()
+            resultado(page,"#resultados","Líquido anual projetado")
+            page.locator("details summary").first.click()
+            fill(page,{"custoFixoDia":"20"})
+            resultado(page,"#resultados","5.280,00")
+            page.locator("#custoFixoDia").fill("61")
+            assert page.locator("#erro-comparador").is_visible()
         context.close()
-        print(f"{largura}px: navegação e quatro calculadoras OK")
+        print(f"{largura}px: navegação e ferramentas OK")
     browser.close()
 assert not errors, errors

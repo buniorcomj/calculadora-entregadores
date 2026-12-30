@@ -35,6 +35,15 @@ O [relatório de revisão](docs/revisao/relatorio.md) registra os testes executa
 
 A revisão inclui também `/ferramentas/` (metas e comparação de corridas). Para um teste de navegador opcional, com Python Playwright e Chromium instalados, sirva o portal estático e execute `LUCRO_TEST_URL=http://127.0.0.1:8000/ python tests/browser.py`. O teste visita as ferramentas em 320, 390, 768 e 1440 px. `Aplicativo x CLT` permanece em desenvolvimento até a etapa de lançamento aprovada.
 
+## Artefato público inicial
+
+```sh
+python3 scripts/gerar_publicacao.py --saida dist
+python3 tests/navegacao.py --raiz dist --publico
+```
+
+Gera apenas as nove páginas iniciais, preservando o comparador CLT e seu tutorial no desenvolvimento. Consulte [lançamento e monetização](docs/lancamento-e-monetizacao.md) para data editorial, hospedagem e receita.
+
 ## Antes de publicar
 
 - Revise a branch e aprove o conteúdo, a identidade visual e a calculadora. Combine a data de lançamento antes de qualquer alteração em `main`.

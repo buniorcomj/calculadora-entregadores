@@ -204,5 +204,18 @@ def verificar(preview):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Conferir URLs, arquivos e metadados do portal.")
     parser.add_argument("--preview", help="URL de prévia do portal já em execução.")
+    parser.add_argument("--raiz", type=Path, help="Pasta do artefato estático.")
+    parser.add_argument("--base", default=BASE, help="URL pública canônica do artefato.")
+    parser.add_argument("--publico", action="store_true", help="Valida somente o escopo de lançamento aprovado.")
     args = parser.parse_args()
+    if args.raiz:
+        RAIZ = args.raiz.resolve()
+    BASE = args.base
+    ORIGEM = urlsplit(BASE).netloc
+    PREFIXO = urlsplit(BASE).path
+    if args.publico:
+        for pagina in ("aplicativo-x-clt/index.html", "noticias/tutorial-aplicativo-x-clt.html"):
+            PAGINAS.pop(pagina)
+            if (RAIZ / pagina).exists():
+                raise SystemExit(f"Página adiada incluída no artefato: {pagina}")
     verificar(args.preview)
